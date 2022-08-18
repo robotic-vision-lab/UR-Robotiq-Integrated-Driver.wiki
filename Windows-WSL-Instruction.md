@@ -76,7 +76,7 @@ instruction is identical for both distribution.
 I used Ubuntu 22.04.1 LTS. Just follow instruction after you downloaded it from the Microsoft Store.
 After installation, you should see a terminal with something like this.
 
-```
+```console
 Installation successful!
 To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.

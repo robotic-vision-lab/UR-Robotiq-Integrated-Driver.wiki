@@ -16,8 +16,6 @@ You would probably want to test NVIDIA accessibility, if applicable.
 
 ```console
 wsl-user@host:~$ docker run --rm --gpus all nvidia/cuda:11.0.3-base-ubuntu20.04 nvidia-smi
-
-
 Unable to find image 'nvidia/cuda:11.0.3-base-ubuntu20.04' locally
 11.0.3-base-ubuntu20.04: Pulling from nvidia/cuda
 d7bfe07ed847: Pull complete
@@ -55,7 +53,7 @@ Acceleration](http://wiki.ros.org/docker/Tutorials/Hardware%20Acceleration).
 Now is also a good time to define Docker resources, defined by .wslconfig under your user directory
 on Windows. See [Advanced settings configuration in
 WSL](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig).
-Mine looked something like this:
+Mine is placed at `C:\Users\my_user_name\.wslconfig` and looked something like this:
 
 ```desktop
 [wsl2]
@@ -111,5 +109,18 @@ nestedVirtualization = true
 # WARNING: Only available for Windows 11.
 vmIdleTimeout = 60000
 ```
+
+You would need to restart WSL backend for this to take effect, simply shut it down and reopen
+another WSL terminal.
+
+```console
+user@host:~$ wsl --shutdown
+```
+
+Verify your RAM and CPU count are correct. The line `localhostForwarding = true` may have some
+significance for later network configuration stuff. Choose your processor count wisely depending on
+your specific usage.
+
+![](media/htop.png)
 
 You can now continue to [Repository Setup](Repository-Setup).
