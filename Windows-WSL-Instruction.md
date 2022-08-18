@@ -22,7 +22,7 @@ Downloading: Ubuntu
 The requested operation is successful. Changes will not be effective until the system is rebooted.
 ```
 
-**Reboot the system now. :repeat:**
+**Reboot the system now.**
 
 After reboot, you should see a WSL setup window pops up and eventually ask you for a WSL username
 and password.
@@ -170,7 +170,7 @@ Two important things happened here:
 OpenGL renderer string: D3D12 (NVIDIA Quadro P4000)
 ```
 
-Continue to [Docker Installation]().
+Continue to [Docker Installation](Windows-Docker-Instruction).
 
 
 
