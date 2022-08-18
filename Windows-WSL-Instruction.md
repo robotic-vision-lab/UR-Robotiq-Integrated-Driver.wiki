@@ -1,5 +1,16 @@
 These instructions are tested on a fresh installation of Windows 11 Version	10.0.22000 Build 22000.
 
+## Overview
+
+- [Overview](#overview)
+- [Step 1: Install WSL2](#step-1-install-wsl2)
+- [Step 2: Install Ubuntu 22.04.1 LTS](#step-2-install-ubuntu-22041-lts)
+- [Step 2.5: Preliminary Checks](#step-25-preliminary-checks)
+  - [WSL Version](#wsl-version)
+  - [Kernel Version](#kernel-version)
+  - [GUI Usage](#gui-usage)
+- [Step 3: Install Docker](#step-3-install-docker)
+
 ## Step 1: Install WSL2
 
 Ignore which distribution will be installed, for now.
@@ -7,7 +18,7 @@ Ignore which distribution will be installed, for now.
 Open an elevated (Run as Administrator) terminal, we will need elevated privileges for the rest of step 1.
 
 ```
-$ wsl --install
+user@host:~$ wsl --install
 Installing: Virtual Machine Platform
 Virtual Machine Platform has been installed.
 Installing: Windows Subsystem for Linux
@@ -33,20 +44,20 @@ If you are planning to use Ubuntu 20.04.4 LTS, finish the user setup, and follow
 Otherwise, close the user setup window. We will update the kernel, set default WSL
 version, and unregister Ubuntu 20.04.4 LTS.
 
-```shell
-$ wsl --shutdown
+```console
+user@host:~$ wsl --shutdown
 
-$ wsl --unregister Ubuntu
+user@host:~$ wsl --unregister Ubuntu
 Unregistering...
 
-$ wsl --update
+user@host:~$ wsl --update
 Checking for updates...
 Downloading updates...
 Installing updates...
 This change will take effect on the next full restart of WSL. To force a restart, please run 'wsl --shutdown'.
 Kernel version: 5.10.102.1
 
-$ wsl --set-default-version 2
+user@host:~$ wsl --set-default-version 2
 For information on key differences with WSL 2 please visit https://aka.ms/wsl2
 The operation completed successfully.
 ```
@@ -84,7 +95,7 @@ To see these additional updates run: apt list --upgradable
 
 This message is shown once a day. To disable it please create the
 /home/your_username/.hushlogin file.
-your_username@your_hostname:~$
+wsl-user@host:~$
 ```
 
 ## Step 2.5: Preliminary Checks
@@ -97,8 +108,8 @@ setup steps you would need to follow (will be linked later).
 
 On your Windows terminal (not WSL), run
 
-```shell
-$ wsl -l -v
+```console
+user@host:~$ wsl -l -v
   NAME            STATE           VERSION
 * Ubuntu-22.04    Running         2
 ```
@@ -109,8 +120,8 @@ You should see WSL VERSION 2 as shown.
 
 In your WSL terminal, run
 
-```shell
-$ uname -a
+```console
+wsl-user@host:~$ uname -a
 Linux your_hostname 5.10.102.1-microsoft-standard-WSL2 #1 SMP Wed Mar 2 00:30:59 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
 ```
 
@@ -118,23 +129,23 @@ The kernel version here should match with the previously showed in the update st
 
 ### GUI Usage
 
-```shell
-$ sudo apt update
+```console
+user@host:~$ sudo apt update
 Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
 Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
 [...]
 
-$ sudo apt upgrade
+user@host:~$ sudo apt upgrade
 Reading package lists... Done
 Building dependency tree... Done
 Reading state information... Done
 Calculating upgrade... Done
 [...]
 
-$ sudo apt install mesa-utils
+user@host:~$ sudo apt install mesa-utils
 [...]
 
-$ glxinfo | grep "OpenGL"
+user@host:~$ glxinfo | grep "OpenGL"
 OpenGL vendor string: Microsoft Corporation
 OpenGL renderer string: D3D12 (NVIDIA Quadro P4000)
 OpenGL core profile version string: 3.3 (Core Profile) Mesa 22.0.5
@@ -151,7 +162,7 @@ OpenGL ES profile version string: OpenGL ES 3.1 Mesa 22.0.5
 OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.10
 OpenGL ES profile extensions:
 
-$ glxgears
+user@host:~$ glxgears
 882 frames in 5.0 seconds = 176.259 FPS
 890 frames in 5.0 seconds = 177.988 FPS
 900 frames in 5.0 seconds = 179.949 FPS
@@ -166,9 +177,11 @@ Two important things happened here:
 1. We are able to spawn a GUI windows (the gears).
 2. WSL2 is using D3D12 to render, utilizing our NVIDIA GPU, therefore it has access to it.
 
-```shell
+```console
 OpenGL renderer string: D3D12 (NVIDIA Quadro P4000)
 ```
+
+## Step 3: Install Docker
 
 Continue to [Docker Installation](Windows-Docker-Instruction).
 
